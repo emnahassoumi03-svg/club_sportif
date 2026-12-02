@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion — Club Sportif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">CS</span>
+        <span>Club Sportif</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="/">Accueil</a>
+        <a href="/tarifs">Tarifs</a>
+        <a href="/planning">Planning &amp; Coachs</a>
+        <a href="/connexion" id="nav-connexion" class="active">Connexion</a>
+        <a href="/gestion" class="nav-cta">Espace &amp; Gestion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container auth-wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Espace membre</span>
+          <h2>Connexion</h2>
+          <p>Connectez-vous ou créez un compte pour accéder à votre espace.</p>
+        </div>
+
+        <div class="card auth-box reveal" id="auth-section">
+          <div id="auth-connecte" hidden>
+            <p><strong>Connecté :</strong> <span id="auth-nom"></span> <span class="pill" id="auth-role"></span></p>
+            <div class="hero-actions">
+              <a href="/gestion" class="btn btn-primary">Ouvrir l'espace gestion</a>
+              <button type="button" id="btn-logout" class="btn btn-ghost">Déconnexion</button>
+            </div>
+          </div>
+
+          <div id="auth-forms">
+            <div class="tabs" style="margin-bottom:0.9rem;">
+              <button type="button" class="tab active" id="btn-mode-login">Connexion</button>
+              <button type="button" class="tab" id="btn-mode-register">Créer un compte</button>
+            </div>
+
+            <form id="form-login" class="grid-form">
+              <label>E-mail <input type="email" id="login-email" autocomplete="username" placeholder="exemple@mail.com" required /></label>
+              <label>Mot de passe <input type="password" id="login-mdp" autocomplete="current-password" required /></label>
+              <div class="actions">
+                <button type="submit" class="btn btn-primary">Se connecter</button>
+              </div>
+            </form>
+
+            <form id="form-register" class="grid-form" hidden>
+              <label>Nom complet <input type="text" id="reg-nom" autocomplete="name" required /></label>
+              <label>E-mail <input type="email" id="reg-email" autocomplete="username" required /></label>
+              <label>Mot de passe <input type="password" id="reg-mdp" autocomplete="new-password" minlength="6" placeholder="Min. 6 caractères" required /></label>
+              <div class="actions">
+                <button type="submit" class="btn btn-accent">Créer mon compte</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Club Sportif — Projet PFA</span>
+      <span>Flask · SQLite · HTML/CSS/JS</span>
+    </div>
+  </footer> 
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espace &amp; Gestion — Club Sportif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">CS</span>
+        <span>Club Sportif</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="/">Accueil</a>
+        <a href="/tarifs">Tarifs</a>
+        <a href="/planning">Planning &amp; Coachs</a>
+        <a href="/gestion" class="nav-cta active">Espace &amp; Gestion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 4. Espace Adhérent, Authentification & Gestion complète -->
+    <section id="gestion" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Administration &amp; espace adhérent</span>
+          <h2>Gestion du club &amp; accès membre</h2>
+        </div>
+
+        <!-- Authentification -->
+        <div class="card auth-box reveal" id="auth-section">
+          <div id="auth-connecte" hidden>
+            <div class="toolbar" style="margin-bottom:0;">
+              <div>
+                <strong>Connecté :</strong> <span id="auth-nom"></span>
+                <span class="pill" id="auth-role"></span>
+              </div>
+              <button type="button" id="btn-logout" class="btn btn-ghost btn-sm">Déconnexion</button>
+            </div>
+          </div>
+
+          <div id="auth-forms">
+            <div class="tabs" style="margin-bottom:0.9rem;">
+              <button type="button" class="tab active" id="btn-mode-login">Connexion</button>
+              <button type="button" class="tab" id="btn-mode-register">Créer un compte</button>
+            </div>
+
+            <form id="form-login" class="grid-form">
+              <label>E-mail <input type="email" id="login-email" placeholder="admin@club.tn" required /></label>
+              <label>Mot de passe <input type="password" id="login-mdp" required /></label>
+              <div class="actions">
+                <button type="submit" class="btn btn-primary">Se connecter</button>
+              </div>
+            </form>
+
+            <form id="form-register" class="grid-form" hidden>
+              <label>Nom complet <input type="text" id="reg-nom" required /></label>
+              <label>E-mail <input type="email" id="reg-email" required /></label>
+              <label>Mot de passe <input type="password" id="reg-mdp" minlength="6" placeholder="Min. 6 caractères" required /></label>
+              <div class="actions">
+                <button type="submit" class="btn btn-accent">S'inscrire</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Espace adhérent rapide -->
+        <div class="card member-portal reveal">
+          <div>
+            <h3>Espace Adhérent (Consultation rapide)</h3>
+            <p class="muted">Vérifiez votre fiche et vos activités inscrites via votre identifiant ou téléphone.</p>
+          </div>
+          <form id="form-espace-adherent" class="portal-form">
+            <input type="text" id="adherent-query" placeholder="ID ou téléphone (ex: 1 ou 22111222)" required />
+            <button type="submit" class="btn btn-accent">Accéder à mon espace</button>
+          </form>
+          <div id="adherent-resultat" class="portal-result" hidden></div>
+        </div>
+
+        <!-- Onglets de gestion existants -->
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="membres" type="button">Membres</button>
+          <button class="tab" data-tab="activites" type="button">Activités</button>
+          <button class="tab" data-tab="inscriptions" type="button">Inscriptions</button>
+          <button class="tab" data-tab="statistiques" type="button">Statistiques</button>
+          <button class="tab" data-tab="exports" type="button">Exports</button>
+        </div>
+
+        <!-- Onglet Membres -->
+        <section id="panel-membres" class="panel active">
+          <div class="card">
+            <h3>Ajouter / Modifier un membre</h3>
+            <form id="form-membre" class="grid-form">
+              <input type="hidden" id="membre-id" />
+              <label>Nom <input type="text" id="membre-nom" required /></label>
+              <label>Prénom <input type="text" id="membre-prenom" required /></label>
+              <label>Âge <input type="number" id="membre-age" min="5" max="100" required /></label>
+              <label>Téléphone <input type="text" id="membre-tel" placeholder="8 chiffres" required /></label>
+              <div class="actions">
+                <button type="submit" id="btn-sauver-membre" class="btn btn-primary">Enregistrer</button>
+                <button type="button" id="btn-annuler-edition" class="btn btn-ghost" hidden>Annuler</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <h3>Liste des membres</h3>
+              <div class="filters">
+                <input type="search" id="recherche-membre" placeholder="Rechercher par nom ou id" />
+                <select id="tri-membre">
+                  <option value="id">Trier par identifiant</option>
+                  <option value="age">Trier par âge</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Nom</th><th>Prénom</th><th>Âge</th><th>Téléphone</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="tbody-membres"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Onglet Activités -->
+        <section id="panel-activites" class="panel">
+          <div class="card">
+            <h3>Ajouter une activité</h3>
+            <form id="form-activite" class="grid-form">
+              <label>Code <input type="text" id="act-code" maxlength="10" placeholder="EX: NAT" required /></label>
+              <label>Nom <input type="text" id="act-nom" required /></label>
+              <label>Tarif mensuel <input type="number" id="act-tarif" step="0.01" min="0" required /></label>
+              <label>Capacité <input type="number" id="act-cap" min="1" required /></label>
+              <div class="actions">
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Liste des activités</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Code</th><th>Nom</th><th>Tarif/mois</th><th>Capacité</th><th>Inscrits</th><th>Places libres</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="tbody-activites"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Onglet Inscriptions -->
+        <section id="panel-inscriptions" class="panel">
+          <div class="card">
+            <h3>Inscrire un membre</h3>
+            <form id="form-inscription" class="grid-form">
+              <label>Membre <select id="ins-membre" required></select></label>
+              <label>Activité <select id="ins-activite" required></select></label>
+              <div class="actions">
+                <button type="submit" class="btn btn-primary">Inscrire</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <h3>Inscriptions enregistrées</h3>
+              <select id="filtre-ins-activite">
+                <option value="">Toutes les activités</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Membre</th><th>Activité</th><th>Date</th><th>Action</th></tr>
+                </thead>
+                <tbody id="tbody-inscriptions"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Onglet Statistiques -->
+        <section id="panel-statistiques" class="panel">
+          <div class="stats-grid" id="stats-resume"></div>
+          <div class="card">
+            <h3>Taux de remplissage par activité</h3>
+            <div id="stats-barres"></div>
+          </div>
+        </section>
+
+        <!-- Onglet Exports -->
+        <section id="panel-exports" class="panel">
+          <div class="card">
+            <h3>Télécharger les listes (CSV ou PDF)</h3>
+            <div class="export-block">
+              <strong>Membres :</strong>
+              <a class="btn btn-primary" href="/api/export/membres/csv">CSV</a>
+              <a class="btn btn-ghost" href="/api/export/membres/pdf">PDF</a>
+            </div>
+            <div class="export-block">
+              <strong>Activités :</strong>
+              <a class="btn btn-primary" href="/api/export/activites/csv">CSV</a>
+              <a class="btn btn-ghost" href="/api/export/activites/pdf">PDF</a>
+            </div>
+            <div class="export-block">
+              <strong>Inscrits d'une activité :</strong>
+              <select id="export-act-code"></select>
+              <button type="button" id="btn-export-ins-csv" class="btn btn-primary">CSV</button>
+              <button type="button" id="btn-export-ins-pdf" class="btn btn-ghost">PDF</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Club Sportif — Projet PFA</span>
+      <span>Flask · SQLite · HTML/CSS/JS</span>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

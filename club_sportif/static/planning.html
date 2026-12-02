@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planning &amp; Coachs — Club Sportif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">CS</span>
+        <span>Club Sportif</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="/">Accueil</a>
+        <a href="/tarifs">Tarifs</a>
+        <a href="/planning" class="active">Planning &amp; Coachs</a>
+        <a href="/gestion" class="nav-cta">Espace &amp; Gestion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. Planning interactif & Présentation des coachs -->
+    <section id="planning" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Organisation hebdomadaire</span>
+          <h2>Planning interactif &amp; équipe de coachs</h2>
+          <p>Filtrez les séances par jour pour préparer vos créneaux et inscriptions.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filtrer le planning par jour">
+          <button class="filter-btn active" data-jour="Tous" type="button">Tous les jours</button>
+          <button class="filter-btn" data-jour="Lundi" type="button">Lundi</button>
+          <button class="filter-btn" data-jour="Mardi" type="button">Mardi</button>
+          <button class="filter-btn" data-jour="Mercredi" type="button">Mercredi</button>
+          <button class="filter-btn" data-jour="Jeudi" type="button">Jeudi</button>
+          <button class="filter-btn" data-jour="Vendredi" type="button">Vendredi</button>
+          <button class="filter-btn" data-jour="Samedi" type="button">Samedi</button>
+        </div>
+
+        <div id="planning-liste" class="schedule-grid"></div>
+
+        <h3 class="sub-heading reveal">Nos coachs</h3>
+        <div class="coaches-grid">
+          <article class="coach-card reveal">
+            <img
+              src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=80"
+              alt="Coach cardio et préparation physique"
+              loading="lazy"
+            />
+            <div class="coach-body">
+              <span class="role">Préparation physique &amp; Cardio</span>
+              <h4>Karim Mansouri</h4>
+              <p>Spécialiste endurance, renforcement musculaire et circuits haute intensité.</p>
+            </div>
+          </article>
+
+          <article class="coach-card reveal">
+            <img
+              src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80"
+              alt="Coach mobilité et fitness"
+              loading="lazy"
+            />
+            <div class="coach-body">
+              <span class="role">Mobilité, Core &amp; Fitness</span>
+              <h4>Inès Trabelsi</h4>
+              <p>Accompagnement posture, gainage, souplesse et progression progressive.</p>
+            </div>
+          </article>
+
+          <article class="coach-card reveal">
+            <img
+              src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&w=700&q=80"
+              alt="Coach sports de combat et technique"
+              loading="lazy"
+            />
+            <div class="coach-body">
+              <span class="role">Technique &amp; Conditionnement</span>
+              <h4>Youssef Gharbi</h4>
+              <p>Travail de coordination, explosivité et maîtrise technique tous niveaux.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Club Sportif — Projet PFA</span>
+      <span>Flask · SQLite · HTML/CSS/JS</span>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

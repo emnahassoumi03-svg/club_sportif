@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Performance &amp; Bien-être — Club Sportif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">CS</span>
+        <span>Club Sportif</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="/" class="active">Accueil</a>
+        <a href="/tarifs">Tarifs</a>
+        <a href="/planning">Planning &amp; Coachs</a>
+        <a href="/gestion" class="nav-cta">Espace &amp; Gestion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Accueil impactant -->
+    <section id="accueil" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="pill">Inscriptions ouvertes</span>
+          <h1>Bouge plus.<br /><span class="accent-text">Va plus loin.</span></h1>
+          <p>
+            Cardio, renforcement, mobilité, technique : des séances encadrées par des coachs
+            passionnés, un planning clair et une inscription en quelques minutes.
+          </p>
+          <div class="hero-actions">
+            <a href="/tarifs" class="btn btn-primary">Découvrir les offres</a>
+            <a href="/planning" class="btn btn-ghost">Voir le planning</a>
+          </div>
+          <div class="hero-kpis">
+            <div class="kpi-card">
+              <strong id="hero-nb-membres">—</strong>
+              <span>Membres actifs</span>
+            </div>
+            <div class="kpi-card">
+              <strong id="hero-nb-activites">—</strong>
+              <span>Activités</span>
+            </div>
+            <div class="kpi-card">
+              <strong id="hero-nb-seances">—</strong>
+              <span>Séances / semaine</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="visual-frame">
+            <img
+              src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80"
+              alt="Entraînement sportif en salle moderne"
+              loading="lazy"
+            />
+            <div class="floating-tag">
+              <span class="dot"></span>
+              <span>Places mises à jour en direct</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Accès aux autres pages -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Explorer le club</span>
+          <h2>Tout ce qu'il faut savoir, en trois clics</h2>
+        </div>
+        <div class="home-links">
+          <a href="/tarifs" class="link-card reveal">
+            <span class="pill">Offres</span>
+            <h3>Tarifs &amp; activités</h3>
+            <p>Les prix mensuels et les places disponibles, mis à jour en direct.</p>
+            <span class="go">Voir les tarifs →</span>
+          </a>
+          <a href="/planning" class="link-card reveal">
+            <span class="pill">Semaine</span>
+            <h3>Planning &amp; coachs</h3>
+            <p>Les séances jour par jour et l'équipe qui vous encadre.</p>
+            <span class="go">Voir le planning →</span>
+          </a>
+          <a href="/gestion" class="link-card reveal">
+            <span class="pill">Adhérents</span>
+            <h3>Espace &amp; gestion</h3>
+            <p>Connexion, fiche adhérent, inscriptions et statistiques.</p>
+            <span class="go">Ouvrir l'espace →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Club Sportif — Projet PFA</span>
+      <span>Flask · SQLite · HTML/CSS/JS</span>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
